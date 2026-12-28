@@ -1,0 +1,4 @@
+interface:
+  display_name: "Process Studio Design"
+  short_description: "Build compact, theme-aware engineering workspaces"
+  default_prompt: "Use $process-studio-design to refine this technical workspace. Preserve working behavior, prioritize the engineering decision, and verify both themes."

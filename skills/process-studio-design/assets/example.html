@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Instrument bench · Process Studio Design</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="example.css">
+<body class="ps-ui" data-theme="system">
+<div class="bench">
+  <aside>
+    <div class="identity"><img src="vendor/Activity.svg" alt="">Bench</div>
+    <nav aria-label="Measurements">
+      <button data-set="0" aria-pressed="true"><img src="vendor/ChartSpline.svg" alt="">Response</button>
+      <button data-set="1" aria-pressed="false"><img src="vendor/SlidersHorizontal.svg" alt="">Calibration</button>
+    </nav>
+    <div class="themes segment" role="group" aria-label="Color mode">
+      <button data-mode="system" aria-label="Use system appearance" title="System" aria-pressed="true"><img src="vendor/Monitor.svg" alt=""></button>
+      <button data-mode="light" aria-label="Use light appearance" title="Light" aria-pressed="false"><img src="vendor/Sun.svg" alt=""></button>
+      <button data-mode="dark" aria-label="Use dark appearance" title="Dark" aria-pressed="false"><img src="vendor/Moon.svg" alt=""></button>
+    </div>
+  </aside>
+  <main>
+    <header><span>Lab 03</span><img src="vendor/ChevronRight.svg" alt=""><b>Optical bench</b><span class="fixture">Sample data</span></header>
+    <article>
+      <div class="heading"><h1>Detector response</h1>
+        <button id="export" title="Export CSV" aria-label="Export CSV"><img src="vendor/Download.svg" alt=""></button>
+      </div>
+      <div class="toolbar">
+        <div class="legend"><span class="series">Signal</span><output id="signal"></output><span class="limit">Limit 80 mV</span></div>
+        <div class="segment" role="group" aria-label="Trace style">
+          <button data-view="line" aria-pressed="true">Line</button>
+          <button data-view="points" aria-pressed="false">Points</button>
+        </div>
+      </div>
+      <div class="plot">
+        <svg id="chart" role="img" aria-label="Signal against input level. Values listed below."></svg>
+        <input id="cursor" type="range" min="0" max="8" step="1" value="5" aria-label="Selected observation">
+      </div>
+      <div class="sub"><h2><img src="vendor/Table2.svg" alt="">Observations</h2><span id="count"></span></div>
+      <div class="sheet" tabindex="0" role="region" aria-label="Measurements">
+        <table><thead><tr><th>Trial</th><th>Input (%)</th><th>Signal (mV)</th><th>Margin (mV)</th><th>Status</th></tr></thead>
+        <tbody></tbody></table>
+      </div>
+    </article>
+  </main>
+</div>
+<script src="example.js"></script>
+</body>
+</html>
